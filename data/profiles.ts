@@ -245,7 +245,18 @@ export const profiles: Profile[] = [
             socials: [
               { kind: "instagram", href: "https://www.instagram.com/flairconcierge" },
             ],
-            resources: [],
+            resources: [
+              {
+                title: "Portfolio",
+                items: [
+                  {
+                    label: "Houses & Mansions",
+                    href: "/houses",
+                    note: "Private homes and estates in LA and the Hamptons for dinners, shoots and events.",
+                  },
+                ],
+              },
+            ],
           },
           {
             slug: "wholesale",

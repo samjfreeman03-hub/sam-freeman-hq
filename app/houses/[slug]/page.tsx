@@ -1,0 +1,121 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { houses } from "@/data/houses";
+import { Monogram } from "../../components/Monogram";
+
+export function generateStaticParams() {
+  return houses.map((h) => ({ slug: h.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/houses/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const house = houses.find((h) => h.slug === slug);
+  if (!house) return { title: "Not found" };
+  return {
+    title: house.name,
+    description: house.style ?? house.neighborhood ?? "FLAIR Houses & Mansions",
+    openGraph: {
+      title: house.name,
+      description: house.style ?? house.neighborhood,
+      type: "website",
+      siteName: "Sam's HQ",
+      url: `https://samfreeman.org/houses/${house.slug}`,
+    },
+  };
+}
+
+export default async function HousePage({
+  params,
+}: PageProps<"/houses/[slug]">) {
+  const { slug } = await params;
+  const house = houses.find((h) => h.slug === slug);
+  if (!house) notFound();
+
+  const specs: string[] = [];
+  if (house.beds) specs.push(`${house.beds} bedrooms`);
+  if (house.baths) specs.push(`${house.baths} baths`);
+  if (house.sqft) specs.push(`${house.sqft} sq ft`);
+
+  return (
+    <div className="flex flex-col flex-1 items-center w-full">
+      <main className="w-full max-w-3xl px-6 sm:px-10 py-8 sm:py-10 flex flex-col gap-5 sm:gap-7">
+        {/* Top bar */}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 fade-up">
+          <Monogram />
+          <nav className="label flex items-center gap-2 flex-wrap min-w-0" aria-label="Breadcrumb">
+            <Link href="/" style={{ color: "var(--muted)" }} className="hover:text-foreground transition-colors">
+              HQ
+            </Link>
+            <span aria-hidden style={{ color: "var(--subtle)" }}>·</span>
+            <Link href="/houses" style={{ color: "var(--muted)" }} className="hover:text-foreground transition-colors">
+              Houses
+            </Link>
+            <span aria-hidden style={{ color: "var(--subtle)" }}>·</span>
+            <span style={{ color: "var(--foreground)" }}>{house.name}</span>
+          </nav>
+        </div>
+
+        {/* Hero */}
+        <header className="flex flex-col gap-3 fade-up" style={{ animationDelay: "80ms" }}>
+          <h1 className="display text-[32px] sm:text-[40px] md:text-[48px] font-medium text-foreground break-words leading-[1.05]">
+            {house.name}
+          </h1>
+          <p className="text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+            {[
+              house.neighborhood,
+              specs.length > 0 ? specs.join(" · ") : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          {house.style && (
+            <p className="text-sm text-muted max-w-xl leading-relaxed">{house.style}</p>
+          )}
+          {house.amenities && (
+            <p className="text-sm text-muted max-w-xl leading-relaxed">{house.amenities}</p>
+          )}
+          <p className="text-xs" style={{ color: "var(--subtle)" }}>
+            Ask FLAIR for the address, availability and rates.
+          </p>
+        </header>
+
+        {/* Gallery */}
+        {house.photos.length > 0 && (
+          <section className="flex flex-col gap-2.5">
+            <div className="flex items-baseline justify-between">
+              <div className="label">Photos</div>
+              <div className="label" style={{ color: "var(--subtle)" }}>
+                {String(house.photos.length).padStart(2, "0")}
+              </div>
+            </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger">
+              {house.photos.map((p, i) => (
+                <li key={p} className="card-quiet overflow-hidden">
+                  <img
+                    src={p}
+                    alt={`${house.name} - photo ${i + 1}`}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover rounded-[12px]"
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <footer
+          className="pt-4 flex items-center justify-between text-xs"
+          style={{ borderTop: "1px solid var(--hairline)", color: "var(--subtle)" }}
+        >
+          <Link href="/houses" className="label hover:text-foreground transition-colors">
+            ← Back to houses
+          </Link>
+          <span className="label">{house.slug}</span>
+        </footer>
+      </main>
+    </div>
+  );
+}

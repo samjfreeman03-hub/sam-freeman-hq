@@ -189,8 +189,9 @@ export default async function ProfilePage({ params }: PageProps<"/[...slug]">) {
                 <li key={r.label}>
                   <a
                     href={r.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(r.href.startsWith("/")
+                      ? {}
+                      : { target: "_blank", rel: "noopener noreferrer" })}
                     className="card-quiet group flex items-center gap-3 sm:gap-4 px-4 py-3 sm:px-5 sm:py-3.5"
                   >
                     {r.logo && (
