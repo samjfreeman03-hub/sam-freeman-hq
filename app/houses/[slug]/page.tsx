@@ -37,7 +37,7 @@ export default async function HousePage({
   const specs: string[] = [];
   if (house.beds) specs.push(`${house.beds} bedrooms`);
   if (house.baths) specs.push(`${house.baths} baths`);
-  if (house.sqft) specs.push(`${house.sqft} sq ft`);
+  if (house.sqft) specs.push(/^[\d,]+$/.test(house.sqft.trim()) ? `${house.sqft} sq ft` : house.sqft);
 
   return (
     <div className="flex flex-col flex-1 items-center w-full">

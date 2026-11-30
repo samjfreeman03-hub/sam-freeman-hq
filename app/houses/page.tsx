@@ -17,11 +17,15 @@ export const metadata: Metadata = {
   },
 };
 
+function fmtSqft(s: string): string {
+  return /^[\d,]+$/.test(s.trim()) ? `${s} sq ft` : s;
+}
+
 function specs(h: (typeof houses)[number]): string {
   const parts: string[] = [];
   if (h.beds) parts.push(`${h.beds} bd`);
   if (h.baths) parts.push(`${h.baths} ba`);
-  if (h.sqft) parts.push(`${h.sqft} sq ft`);
+  if (h.sqft) parts.push(fmtSqft(h.sqft));
   return parts.join(" · ");
 }
 
