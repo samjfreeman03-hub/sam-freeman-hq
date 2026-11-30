@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { houses } from "@/data/houses";
+import { HouseTabs } from "./HouseTabs";
 import { Monogram } from "../components/Monogram";
 
 export const metadata: Metadata = {
@@ -16,76 +17,6 @@ export const metadata: Metadata = {
     url: "https://samfreeman.org/houses",
   },
 };
-
-function fmtSqft(s: string): string {
-  return /^[\d,]+$/.test(s.trim()) ? `${s} sq ft` : s;
-}
-
-function specs(h: (typeof houses)[number]): string {
-  const parts: string[] = [];
-  if (h.beds) parts.push(`${h.beds} bd`);
-  if (h.baths) parts.push(`${h.baths} ba`);
-  if (h.sqft) parts.push(fmtSqft(h.sqft));
-  return parts.join(" · ");
-}
-
-function HouseSection({
-  title,
-  list,
-}: {
-  title: string;
-  list: typeof houses;
-}) {
-  const sorted = [...list].sort(
-    (a, b) => Number(b.photos.length > 0) - Number(a.photos.length > 0)
-  );
-  return (
-    <section className="flex flex-col gap-2.5">
-      <div className="flex items-baseline justify-between">
-        <div className="label">{title}</div>
-        <div className="label" style={{ color: "var(--subtle)" }}>
-          {String(sorted.length).padStart(2, "0")}
-        </div>
-      </div>
-      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger">
-        {sorted.map((h) => (
-          <li key={h.slug}>
-            <Link
-              href={`/houses/${h.slug}`}
-              className="card-quiet group block overflow-hidden"
-            >
-              {h.photos.length > 0 ? (
-                <div className="overflow-hidden rounded-t-[12px]">
-                  <img
-                    src={h.photos[0]}
-                    alt={h.name}
-                    loading="lazy"
-                    className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
-              ) : (
-                <div
-                  className="w-full aspect-[4/3] flex items-center justify-center rounded-t-[12px]"
-                  style={{ background: "var(--background)" }}
-                >
-                  <span className="label">Photos on request</span>
-                </div>
-              )}
-              <div className="flex flex-col gap-1 px-4 py-3.5 sm:px-5 sm:py-4">
-                <span className="display text-lg sm:text-xl font-medium break-words leading-tight">
-                  {h.name}
-                </span>
-                <span className="text-sm text-muted leading-snug">
-                  {[h.neighborhood, specs(h)].filter(Boolean).join(" · ")}
-                </span>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 export default function HousesPage() {
   const la = houses.filter((h) => h.city === "Los Angeles");
@@ -126,8 +57,7 @@ export default function HousesPage() {
           </p>
         </header>
 
-        <HouseSection title="Los Angeles" list={la} />
-        <HouseSection title="The Hamptons" list={hamptons} />
+        <HouseTabs la={la} hamptons={hamptons} />
 
         <footer
           className="pt-4 flex items-center justify-between text-xs"
