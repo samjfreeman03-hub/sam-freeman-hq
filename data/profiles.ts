@@ -346,10 +346,6 @@ export const profiles: Profile[] = [
     tagline: "AI Infrastructure.",
     description: "AI Infrastructure for underserved industries.",
     website: { label: "stealth-labs.ai", href: "https://stealth-labs.ai" },
-    cta: {
-      label: "Want to invest? We are raising.",
-      href: "/stealth-labs-investor-deck.pdf",
-    },
     socials: [],
     logo: { src: "/logos/stealth-labs.png", bg: "#000000" },
     resources: [
