@@ -12,6 +12,7 @@ function fmtSqft(s: string): string {
 function specs(h: (Houses)[number]): string {
   const parts: string[] = [];
   if (h.beds) parts.push(`${h.beds} bd`);
+  if (h.sleeps) parts.push(`Sleeps ${h.sleeps}`);
   if (h.baths) parts.push(`${h.baths} ba`);
   if (h.sqft) parts.push(fmtSqft(h.sqft));
   return parts.join(" · ");
@@ -64,15 +65,16 @@ function HouseSection({ list }: { list: Houses }) {
 }
 
 
-export function HouseTabs({ la, hamptons }: { la: Houses; hamptons: Houses }) {
-  const [tab, setTab] = useState<"la" | "hamptons">("la");
+export function HouseTabs({ la, coachella, hamptons }: { la: Houses; coachella: Houses; hamptons: Houses }) {
+  const [tab, setTab] = useState<"la" | "coachella" | "hamptons">("la");
   const tabs = [
-    { id: "la" as const, label: "Los Angeles", n: la.length },
-    { id: "hamptons" as const, label: "The Hamptons", n: hamptons.length },
+    { id: "la" as const, label: "LA", n: la.length },
+    ...(coachella.length ? [{ id: "coachella" as const, label: "Coachella", n: coachella.length }] : []),
+    { id: "hamptons" as const, label: "Hamptons", n: hamptons.length },
   ];
   return (
     <div className="flex flex-col gap-4">
-      <div role="tablist" className="flex gap-2">
+      <div role="tablist" className="flex flex-wrap gap-2">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -91,7 +93,10 @@ export function HouseTabs({ la, hamptons }: { la: Houses; hamptons: Houses }) {
           </button>
         ))}
       </div>
-      <HouseSection list={tab === "la" ? la : hamptons} />
+      {tab === "coachella" && (
+        <p className="text-sm text-muted">Coachella 2027. Dates and event details are confirmed separately.</p>
+      )}
+      <HouseSection list={tab === "la" ? la : tab === "coachella" ? coachella : hamptons} />
     </div>
   );
 }

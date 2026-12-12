@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { getCoachellaHouses } from "../coachella";
 import { houses } from "@/data/houses";
 import { Monogram } from "../../components/Monogram";
 
-export function generateStaticParams() {
-  return houses.map((h) => ({ slug: h.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/houses/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const house = houses.find((h) => h.slug === slug);
+  const house = houses.find((h) => h.slug === slug) ??
+    (await getCoachellaHouses()).find((h) => h.slug === slug);
   if (!house) return { title: "Not found" };
   return {
     title: house.name,
+    ...(house.city === "Coachella" ? { robots: { index: false, follow: false } } : {}),
     description: house.style ?? house.neighborhood ?? "FLAIR Houses & Mansions",
     openGraph: {
       title: house.name,
@@ -31,11 +32,15 @@ export default async function HousePage({
   params,
 }: PageProps<"/houses/[slug]">) {
   const { slug } = await params;
-  const house = houses.find((h) => h.slug === slug);
+  const house = houses.find((h) => h.slug === slug) ??
+    (await getCoachellaHouses()).find((h) => h.slug === slug);
   if (!house) notFound();
 
   const specs: string[] = [];
   if (house.beds) specs.push(`${house.beds} bedrooms`);
+  if (house.bedCount) specs.push(`${house.bedCount} beds`);
+  if (house.sleeps) specs.push(`Sleeps ${house.sleeps}`);
+  if (house.eventsAllowed) specs.push("Events allowed");
   if (house.baths) specs.push(`${house.baths} baths`);
   if (house.sqft) specs.push(/^[\d,]+$/.test(house.sqft.trim()) ? `${house.sqft} sq ft` : house.sqft);
 

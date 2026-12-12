@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { getCoachellaHouses } from "./coachella";
 import { houses } from "@/data/houses";
 import { HouseTabs } from "./HouseTabs";
 import { Monogram } from "../components/Monogram";
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HousesPage() {
+export default async function HousesPage() {
+  const coachella = await getCoachellaHouses();
   const la = houses.filter((h) => h.city === "Los Angeles");
   const hamptons = houses.filter((h) => h.city === "Hamptons");
 
@@ -57,7 +59,7 @@ export default function HousesPage() {
           </p>
         </header>
 
-        <HouseTabs la={la} hamptons={hamptons} />
+        <HouseTabs la={la} coachella={coachella} hamptons={hamptons} />
 
         <footer
           className="pt-4 flex items-center justify-between text-xs"

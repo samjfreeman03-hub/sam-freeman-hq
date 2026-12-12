@@ -1,10 +1,13 @@
 export type House = {
   slug: string;
   name: string;
-  city: "Los Angeles" | "Hamptons";
+  city: "Los Angeles" | "Coachella" | "Hamptons";
   neighborhood?: string;
   beds?: number;
   baths?: string;
+  bedCount?: string;
+  sleeps?: number;
+  eventsAllowed?: boolean;
   sqft?: string;
   style?: string;
   amenities?: string;
