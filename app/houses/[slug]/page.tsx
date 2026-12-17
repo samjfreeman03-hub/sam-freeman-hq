@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCoachellaHouses } from "../coachella";
+import { readGalleryMedia } from "../gallery-media";
 import { houses } from "@/data/houses";
 import { Monogram } from "../../components/Monogram";
 
@@ -35,6 +36,11 @@ export default async function HousePage({
   const house = houses.find((h) => h.slug === slug) ??
     (await getCoachellaHouses()).find((h) => h.slug === slug);
   if (!house) notFound();
+
+  const additionalMedia = house.city === "Coachella"
+    ? readGalleryMedia(process.env.COACHELLA_MEDIA_ADDITIONS_JSON, house.slug)
+    : undefined;
+  const photos = [...new Set([...house.photos, ...(additionalMedia?.photos ?? [])])];
 
   const specs: string[] = [];
   if (house.beds) specs.push(`${house.beds} bedrooms`);
@@ -87,17 +93,28 @@ export default async function HousePage({
           </p>
         </header>
 
+        {additionalMedia?.walkthrough && (
+          <section aria-label={`${house.name} video walkthrough`} className="flex flex-col gap-2.5">
+            <h2 className="label">Video walkthrough</h2>
+            <video aria-label={`${house.name} walkthrough`} controls playsInline preload="none"
+              width="960" height="540" className="w-full aspect-video rounded-[12px] bg-black">
+              <source src={additionalMedia.walkthrough} type="video/mp4" />
+              <a href={additionalMedia.walkthrough}>Open the walkthrough video</a>
+            </video>
+          </section>
+        )}
+
         {/* Gallery */}
-        {house.photos.length > 0 && (
+        {photos.length > 0 && (
           <section className="flex flex-col gap-2.5">
             <div className="flex items-baseline justify-between">
               <div className="label">Photos</div>
               <div className="label" style={{ color: "var(--subtle)" }}>
-                {String(house.photos.length).padStart(2, "0")}
+                {String(photos.length).padStart(2, "0")}
               </div>
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger">
-              {house.photos.map((p, i) => (
+              {photos.map((p, i) => (
                 <li key={p} className="card-quiet overflow-hidden">
                   <img
                     src={p}
