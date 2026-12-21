@@ -184,6 +184,10 @@ export const profiles: Profile[] = [
               {
                 items: [
                   {
+                    label: "FLAIR - FULL COLLEGE CAPABILITIES DECK",
+                    href: "https://canva.link/hd2rvqyjvi6wuo6",
+                  },
+                  {
                     label: "FLAIR ALWAYS ON CAMPUS DECK",
                     href: "https://canva.link/mdeo15oc79z6l3a",
                   },
