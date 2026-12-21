@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { festivalUseLabels, type House } from "@/data/houses";
+import { readGalleryMedia } from "./gallery-media";
 
 export async function getCoachellaHouses(): Promise<House[]> {
   const host = (await headers()).get("host")?.toLowerCase();
@@ -12,7 +13,12 @@ export async function getCoachellaHouses(): Promise<House[]> {
     if (!house.festivalUse || slugs.has(house.slug)) return false;
     slugs.add(house.slug);
     return true;
-  }));
+  })).map((house) => {
+    if (house.photos.length) return house;
+    const reference = readGalleryMedia(process.env.COACHELLA_REFERENCE_MEDIA_JSON, house.slug);
+    if (!reference?.photos.length) return house;
+    return { ...house, photos: reference.photos, referencePhotos: true };
+  });
 }
 
 function parseHouses(raw: string | undefined): House[] {

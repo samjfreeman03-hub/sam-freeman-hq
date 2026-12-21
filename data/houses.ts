@@ -23,6 +23,7 @@ export type House = {
   style?: string;
   amenities?: string;
   photos: string[];
+  referencePhotos?: boolean;
 };
 
 // Private homes and estates FLAIR can offer. Public-safe fields only:

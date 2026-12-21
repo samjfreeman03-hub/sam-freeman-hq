@@ -109,21 +109,26 @@ export default async function HousePage({
 
         {/* Gallery */}
         {photos.length > 0 && (
-          <section className="flex flex-col gap-2.5">
+          <section aria-label={house.referencePhotos ? "Reference photos" : undefined} className="flex flex-col gap-2.5">
             <div className="flex items-baseline justify-between">
-              <div className="label">Photos</div>
+              {house.referencePhotos ? <h2 className="label">Reference photos</h2> : <div className="label">Photos</div>}
               <div className="label" style={{ color: "var(--subtle)" }}>
                 {String(photos.length).padStart(2, "0")}
               </div>
             </div>
+            {house.referencePhotos && (
+              <p className="rounded-lg border px-3 py-2 text-sm leading-relaxed text-foreground" style={{ borderColor: "var(--hairline)" }}>
+                These photos may show buildings or amenities that are no longer present. Current condition and availability have not been verified.
+              </p>
+            )}
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger">
               {photos.map((p, i) => (
                 <li key={p} className="card-quiet overflow-hidden">
                   <img
                     src={p}
-                    alt={`${house.name} - photo ${i + 1}`}
+                    alt={`${house.name} - ${house.referencePhotos ? "reference photo" : "photo"} ${i + 1}`}
                     loading="lazy"
-                    className="w-full aspect-[4/3] object-cover rounded-[12px]"
+                    className={`w-full aspect-[4/3] rounded-[12px] ${house.referencePhotos ? "object-contain" : "object-cover"}`}
                   />
                 </li>
               ))}

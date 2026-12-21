@@ -20,7 +20,7 @@ function specs(h: (Houses)[number]): string {
 
 function HouseSection({ list, title }: { list: Houses; title?: string }) {
   const sorted = [...list].sort(
-    (a, b) => Number(b.photos.length > 0) - Number(a.photos.length > 0)
+    (a, b) => Number(b.photos.length > 0 && !b.referencePhotos) - Number(a.photos.length > 0 && !a.referencePhotos)
   );
   return (
     <section className="flex flex-col gap-2.5">
@@ -36,7 +36,7 @@ function HouseSection({ list, title }: { list: Houses; title?: string }) {
                 <div className="overflow-hidden rounded-t-[12px]">
                   <img
                     src={h.photos[0]}
-                    alt={h.name}
+                    alt={h.referencePhotos ? `${h.name} reference photo` : h.name}
                     loading="lazy"
                     className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
@@ -57,6 +57,7 @@ function HouseSection({ list, title }: { list: Houses; title?: string }) {
                   {[h.neighborhood, specs(h)].filter(Boolean).join(" · ")}
                 </span>
                 {h.festivalUse && <span className="text-sm text-muted leading-snug">{festivalUseLabels[h.festivalUse]}</span>}
+                {h.referencePhotos && <span className="label mt-1">Reference photos · Current condition unverified</span>}
                 {h.festivalUse && !h.photos.length && <span className="label mt-1">Details on request</span>}
               </div>
             </Link>
