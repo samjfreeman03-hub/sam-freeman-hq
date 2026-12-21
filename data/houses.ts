@@ -1,3 +1,13 @@
+export const festivalUseLabels = {
+  "stay-and-event": "Stay + event listed",
+  "event-only": "Event only listed",
+  "event-option": "Event listed · No stay listed",
+  "use-to-confirm": "Stay and event use to confirm",
+  "land-inquiry": "Grounds inquiry · Overnight use to confirm",
+} as const;
+
+export type FestivalUse = keyof typeof festivalUseLabels;
+
 export type House = {
   slug: string;
   name: string;
@@ -8,6 +18,7 @@ export type House = {
   bedCount?: string;
   sleeps?: number;
   eventsAllowed?: boolean;
+  festivalUse?: FestivalUse;
   sqft?: string;
   style?: string;
   amenities?: string;

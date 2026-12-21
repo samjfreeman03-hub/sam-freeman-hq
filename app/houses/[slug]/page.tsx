@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCoachellaHouses } from "../coachella";
 import { readGalleryMedia } from "../gallery-media";
-import { houses } from "@/data/houses";
+import { festivalUseLabels, houses } from "@/data/houses";
 import { Monogram } from "../../components/Monogram";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +46,8 @@ export default async function HousePage({
   if (house.beds) specs.push(`${house.beds} bedrooms`);
   if (house.bedCount) specs.push(`${house.bedCount} beds`);
   if (house.sleeps) specs.push(`Sleeps ${house.sleeps}`);
-  if (house.eventsAllowed) specs.push("Events allowed");
+  if (house.festivalUse) specs.push(festivalUseLabels[house.festivalUse]);
+  else if (house.eventsAllowed) specs.push("Events allowed");
   if (house.baths) specs.push(`${house.baths} baths`);
   if (house.sqft) specs.push(/^[\d,]+$/.test(house.sqft.trim()) ? `${house.sqft} sq ft` : house.sqft);
 
@@ -89,7 +90,9 @@ export default async function HousePage({
             <p className="text-sm text-muted max-w-xl leading-relaxed">{house.amenities}</p>
           )}
           <p className="text-xs" style={{ color: "var(--subtle)" }}>
-            Ask FLAIR for the address, availability and rates.
+            {house.festivalUse
+              ? "Ask FLAIR to confirm available dates, rates and permitted uses."
+              : "Ask FLAIR for the address, availability and rates."}
           </p>
         </header>
 

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import type { houses as H } from "@/data/houses";
+import { festivalUseLabels, type houses as H } from "@/data/houses";
 
 type Houses = typeof H;
 
@@ -18,12 +18,13 @@ function specs(h: (Houses)[number]): string {
   return parts.join(" · ");
 }
 
-function HouseSection({ list }: { list: Houses }) {
+function HouseSection({ list, title }: { list: Houses; title?: string }) {
   const sorted = [...list].sort(
     (a, b) => Number(b.photos.length > 0) - Number(a.photos.length > 0)
   );
   return (
     <section className="flex flex-col gap-2.5">
+      {title && <h2 className="display text-xl font-medium">{title}</h2>}
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger">
         {sorted.map((h) => (
           <li key={h.slug}>
@@ -40,14 +41,14 @@ function HouseSection({ list }: { list: Houses }) {
                     className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
-              ) : (
+              ) : !h.festivalUse ? (
                 <div
                   className="w-full aspect-[4/3] flex items-center justify-center rounded-t-[12px]"
                   style={{ background: "var(--background)" }}
                 >
                   <span className="label">Photos on request</span>
                 </div>
-              )}
+              ) : null}
               <div className="flex flex-col gap-1 px-4 py-3.5 sm:px-5 sm:py-4">
                 <span className="display text-lg sm:text-xl font-medium break-words leading-tight">
                   {h.name}
@@ -55,6 +56,8 @@ function HouseSection({ list }: { list: Houses }) {
                 <span className="text-sm text-muted leading-snug">
                   {[h.neighborhood, specs(h)].filter(Boolean).join(" · ")}
                 </span>
+                {h.festivalUse && <span className="text-sm text-muted leading-snug">{festivalUseLabels[h.festivalUse]}</span>}
+                {h.festivalUse && !h.photos.length && <span className="label mt-1">Details on request</span>}
               </div>
             </Link>
           </li>
@@ -64,6 +67,20 @@ function HouseSection({ list }: { list: Houses }) {
   );
 }
 
+
+function CoachellaSections({ list }: { list: Houses }) {
+  if (!list.some((h) => h.festivalUse)) return <HouseSection list={list} />;
+  const existing = list.filter((h) => !h.festivalUse);
+  const stays = list.filter((h) => h.festivalUse === "stay-and-event");
+  const events = list.filter((h) => h.festivalUse === "event-only" || h.festivalUse === "event-option");
+  const inquire = list.filter((h) => h.festivalUse === "use-to-confirm" || h.festivalUse === "land-inquiry");
+  return <>
+    {existing.length > 0 && <HouseSection list={existing} title="Existing listings" />}
+    {stays.length > 0 && <HouseSection list={stays} title="Stays + events" />}
+    {events.length > 0 && <HouseSection list={events} title="Event spaces" />}
+    {inquire.length > 0 && <HouseSection list={inquire} title="Use to confirm" />}
+  </>;
+}
 
 export function HouseTabs({ la, coachella, hamptons }: { la: Houses; coachella: Houses; hamptons: Houses }) {
   const [tab, setTab] = useState<"la" | "coachella" | "hamptons">("la");
@@ -93,10 +110,10 @@ export function HouseTabs({ la, coachella, hamptons }: { la: Houses; coachella: 
           </button>
         ))}
       </div>
-      {tab === "coachella" && (
+      {tab === "coachella" ? <>
         <p className="text-sm text-muted">Coachella 2027. Dates and event details are confirmed separately.</p>
-      )}
-      <HouseSection list={tab === "la" ? la : tab === "coachella" ? coachella : hamptons} />
+        <CoachellaSections list={coachella} />
+      </> : <HouseSection list={tab === "la" ? la : hamptons} />}
     </div>
   );
 }
