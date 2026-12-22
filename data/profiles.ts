@@ -442,8 +442,9 @@ export const profiles: Profile[] = [
     slug: "pallet-wholesale",
     name: "Pallet Wholesale",
     tagline: "Wholesale and liquidation marketplace.",
+    description:
+      "We help businesses buy and sell wholesale and liquidation inventory across categories, from consumer packaged goods and beauty products to fashion, footwear, and other retail merchandise.",
     website: { label: "palletwholesale.io", href: "https://palletwholesale.io" },
-    cardHref: "https://palletwholesale.io",
     socials: [],
     logo: { src: "/logos/pallet-wholesale-blue.png", bg: "#246bfe" },
     resources: [
