@@ -329,10 +329,21 @@ export const profiles: Profile[] = [
     website: { label: "mtrnm.co", href: "https://www.mtrnm.co" },
     socials: [
       { kind: "instagram", href: "https://www.instagram.com/mtrnm_" },
+      { kind: "youtube", href: "https://www.youtube.com/@MTRNMofficial" },
       { kind: "linkedin", href: "https://www.linkedin.com/company/mtrnm" },
     ],
     logo: { src: "/logos/mtrnm.jpg", bg: "#1c4630" },
     resources: [
+      {
+        title: "Press",
+        items: [
+          {
+            label: "From LA to Dubai: How MTRNM Is Building a Global House Music Community",
+            href: "https://mixmaguae.com/read/mtrnm-interview-news",
+            note: "Mixmag UAE · November 23, 2026",
+          },
+        ],
+      },
       {
         items: [
           {
