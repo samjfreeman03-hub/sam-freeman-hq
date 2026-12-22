@@ -58,6 +58,9 @@ export type Profile = {
   /** Label for the children section (e.g. "brands", "subsidiaries"). Defaults to "brands". */
   childrenLabel?: string;
   hiddenOnHQ?: boolean;
+  cardHref?: string;
+  childrenAfterResources?: boolean;
+  services?: { name: string; description: string }[];
 };
 
 /** A press group gets its own page at /press/<slug>. */
@@ -121,11 +124,16 @@ export const personal = {
   ],
 };
 
-// Shared resource: appears under both FLAIR Next-Gen and MTRNM
+// Shared resource: appears under both FLAIR Marketing and MTRNM
 const methodOasisRecap: Resource = {
   label: "method oasis Recap Deck",
   href: "https://www.canva.com/design/DAHHkeoN3xo/hXP9G-uB661W-JuurynxoQ/view",
   note: "Coachella with method & Ulta Beauty",
+};
+
+const wowMediaCaseStudy: Resource = {
+  label: "FLAIR x WOW Media",
+  href: "https://www.canva.com/design/DAGpLWLLx_k/2hFP3hOzYjE_v9rxJUey7Q/view?utm_content=DAGpLWLLx_k&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=he9b4670336",
 };
 
 export const profiles: Profile[] = [
@@ -135,7 +143,7 @@ export const profiles: Profile[] = [
     shortName: "FLAIR",
     tagline: "College, next-gen, & culture marketing.",
     description:
-      "A marketing collective and parent company to CampusLink, FLAIR Marketing Agency, and FLAIR Special Projects.",
+      "College and next-gen marketing, creator campaigns, and live experiences.",
     website: { label: "theflaircollective.com", href: "https://theflaircollective.com" },
     socials: [
       { kind: "instagram", href: "https://www.instagram.com/flairdidthat" },
@@ -143,133 +151,159 @@ export const profiles: Profile[] = [
     ],
     logo: { src: "/logos/flair.png", bg: "#ffffff" },
     resources: [],
-    childrenLabel: "subsidiaries",
+    childrenLabel: "initiatives",
     children: [
       {
-        slug: "marketing",
-        name: "FLAIR Marketing Agency",
-        tagline: "FLAIR's marketing practice",
-        description:
-          "FLAIR's marketing arm for campaign work and next-generation activations.",
+        slug: "college",
+        name: "FLAIR College & Next-Gen",
+        tagline: "Campus marketing, college case studies, and college tech.",
+        description: "Campus marketing for brands, from ambassador programs and sampling to college tours and live activations.",
         socials: [],
-        resources: [],
-        childrenLabel: "practices",
+        resources: [
+          {
+            items: [
+              {
+                label: "FLAIR - FULL COLLEGE CAPABILITIES DECK",
+                href: "https://canva.link/hd2rvqyjvi6wuo6",
+              },
+              {
+                label: "FLAIR ALWAYS ON CAMPUS DECK",
+                href: "https://canva.link/mdeo15oc79z6l3a",
+              },
+            ],
+          },
+          {
+            title: "FLAIR College & Next-Gen Case Studies",
+            items: [
+              {
+                label: "FLAIR x Coca-Cola",
+                href: "https://www.canva.com/design/DAGWNl9_akg/tj5HQynojoERC47V2aPjTw/view?utm_content=DAGWNl9_akg&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h86867bdb5e",
+              },
+              {
+                label: "FLAIR x Monster Energy",
+                href: "https://www.canva.com/design/DAGHHHFbKiA/YsFw0cAfWrQ2Sp1QqWrsVw/view?utm_content=DAGHHHFbKiA&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h7689cd47e4#1",
+              },
+              {
+                label: "FLAIR x Real American Beer",
+                href: "https://drive.google.com/file/d/1dEwxQ9kcBg3RkqbF_psn9kq3nPy9bbvY/view",
+              },
+              wowMediaCaseStudy,
+            ],
+          },
+        ],
+        childrenLabel: "College Tech",
+        childrenAfterResources: true,
         children: [
           {
-            slug: "flair-marketing",
-            name: "FLAIR Marketing",
-            tagline: "Decks and sponsorships",
+            slug: "campuslink",
+            name: "CampusLink",
+            tagline: "FLAIR's college marketing platform",
+            description:
+              "CampusLink connects brands with student organizations, events, and creators.",
+            website: { label: "joincampuslink.com", href: "https://joincampuslink.com" },
+            socials: [
+              { kind: "instagram", href: "https://www.instagram.com/joincampuslink" },
+              { kind: "linkedin", href: "https://www.linkedin.com/company/joincampuslink" },
+            ],
+            logo: { src: "/logos/campuslink.png", bg: "#ffffff", padding: "12%" },
+            resources: [],
+          },
+          {
+            slug: "rollcall",
+            name: "Rollcall",
+            tagline: "Campaign operations, creative review, and payouts for college campaigns.",
+            website: { label: "withrollcall.com", href: "https://withrollcall.com" },
+            cardHref: "https://withrollcall.com",
+            logo: { src: "/logos/rollcall.png", bg: "#ffffff" },
             socials: [],
-            resources: [
+            resources: [],
+          },
+        ],
+      },
+      {
+        slug: "marketing",
+        name: "FLAIR Marketing",
+        tagline: "Full-service social, digital, experiential, paid media, and more.",
+        description: "Creator campaigns, live experiences, and sponsorships.",
+        socials: [],
+        resources: [
+          {
+            items: [
               {
-                items: [
-                  {
-                    label: "FLAIR Marketing Deck",
-                    href: "https://www.canva.com/design/DAHG5rlUg_8/J1P3uaq_MG8Up1vIvIFxPQ/view?utm_content=DAHG5rlUg_8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h2c8f57f4a1",
-                  },
-                  {
-                    label: "FLAIR x Equinox Run: Sponsorship Deck",
-                    href: "https://www.canva.com/design/DAHKosoPxWQ/qU3hQx-J_V_wl0wuAlcmiw/view?utm_content=DAHKosoPxWQ&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hef6b7239f7#1",
-                  },
-                ],
+                label: "FLAIR Marketing Deck",
+                href: "https://www.canva.com/design/DAHG5rlUg_8/J1P3uaq_MG8Up1vIvIFxPQ/view?utm_content=DAHG5rlUg_8&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h2c8f57f4a1",
+              },
+              {
+                label: "FLAIR x Equinox Run: Sponsorship Deck",
+                href: "https://www.canva.com/design/DAHKosoPxWQ/qU3hQx-J_V_wl0wuAlcmiw/view?utm_content=DAHKosoPxWQ&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hef6b7239f7#1",
               },
             ],
           },
           {
-            slug: "next-gen",
-            name: "FLAIR College/Next-Gen",
-            tagline: "At the heart of college, next-gen, and culture.",
-            socials: [],
-            resources: [
+            title: "Case Studies",
+            items: [
+              methodOasisRecap,
+              wowMediaCaseStudy,
+            ],
+          },
+        ],
+      },
+      {
+        slug: "concierge",
+        name: "FLAIR Concierge",
+        tagline: "Anything you need.",
+        description: "Private properties, events, and hospitality.",
+        services: [
+          { name: "Luxury Transportation", description: "Black SUVs, sprinters, limos, and party buses" },
+          { name: "Nightlife & Hospitality", description: "VIP table service and exclusive venue access" },
+          { name: "Yacht Charters", description: "Luxury yacht charters and exclusive boat experiences" },
+          { name: "Event Production", description: "Full-service event production including lighting, sound, and security" },
+          { name: "Venue Rentals", description: "Luxury mansions and premium event spaces" },
+          { name: "Restaurant Experiences", description: "Premium reservations and private dining arrangements" },
+          { name: "Exotic Car Rentals", description: "Luxury and exotic vehicle rentals" },
+          { name: "Private Jet Charter", description: "Private jet charter and service" },
+          { name: "Helicopter Charter", description: "Private helicopter charter and service" },
+          { name: "Event Catering", description: "Premium catering services for all occasions" },
+          { name: "Private Chefs", description: "Personal chef services and culinary experiences" },
+          { name: "Luxury Watches", description: "Premium timepieces and watch concierge services" },
+        ],
+        website: { label: "theflairconcierge.com", href: "https://theflairconcierge.com" },
+        socials: [
+          { kind: "instagram", href: "https://www.instagram.com/flairconcierge" },
+        ],
+        resources: [
+          {
+            title: "Portfolio",
+            items: [
               {
-                items: [
-                  {
-                    label: "FLAIR - FULL COLLEGE CAPABILITIES DECK",
-                    href: "https://canva.link/hd2rvqyjvi6wuo6",
-                  },
-                  {
-                    label: "FLAIR ALWAYS ON CAMPUS DECK",
-                    href: "https://canva.link/mdeo15oc79z6l3a",
-                  },
-                ],
-              },
-              {
-                title: "FLAIR College/Next-Gen Case Studies",
-                items: [
-                  {
-                    label: "FLAIR x Coca-Cola",
-                    href: "https://www.canva.com/design/DAGWNl9_akg/tj5HQynojoERC47V2aPjTw/view?utm_content=DAGWNl9_akg&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h86867bdb5e",
-                  },
-                  {
-                    label: "FLAIR x Monster Energy",
-                    href: "https://www.canva.com/design/DAGHHHFbKiA/YsFw0cAfWrQ2Sp1QqWrsVw/view?utm_content=DAGHHHFbKiA&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h7689cd47e4#1",
-                  },
-                  {
-                    label: "FLAIR x Real American Beer",
-                    href: "https://drive.google.com/file/d/1dEwxQ9kcBg3RkqbF_psn9kq3nPy9bbvY/view",
-                  },
-                  {
-                    label: "FLAIR x WOW Media",
-                    href: "https://www.canva.com/design/DAGpLWLLx_k/2hFP3hOzYjE_v9rxJUey7Q/view?utm_content=DAGpLWLLx_k&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=he9b4670336",
-                  },
-                  methodOasisRecap,
-                ],
+                label: "Houses & Mansions",
+                href: "/houses",
+                note: "Explore private homes and estates in Los Angeles, Coachella, and the Hamptons.",
               },
             ],
           },
         ],
       },
       {
-        slug: "campuslink",
-        name: "CampusLink",
-        tagline: "FLAIR's college marketing platform",
-        description:
-          "FLAIR's college marketing tech platform connecting brands with college nationwide.",
-        website: { label: "joincampuslink.com", href: "https://joincampuslink.com" },
-        socials: [
-          { kind: "instagram", href: "https://www.instagram.com/joincampuslink" },
-          { kind: "linkedin", href: "https://www.linkedin.com/company/joincampuslink" },
+        slug: "pallet-wholesale",
+        name: "Pallet Wholesale",
+        tagline: "Wholesale and liquidation marketplace.",
+        website: { label: "palletwholesale.io", href: "https://palletwholesale.io" },
+        cardHref: "https://palletwholesale.io",
+        socials: [],
+        logo: { src: "/logos/pallet-wholesale-blue.png", bg: "#246bfe" },
+        resources: [
+          { items: [{ label: "View the Pallet catalog", href: "https://wholesale-red.vercel.app/catalog" }] },
         ],
-        logo: { src: "/logos/campuslink.png", bg: "#ffffff", padding: "12%" },
-        resources: [],
       },
       {
-        slug: "special-projects",
-        name: "FLAIR Special Projects",
-        tagline: "Initiatives outside the agency's core offerings",
+        slug: "other-projects",
+        name: "Other Projects",
+        tagline: "Smaller and paused projects.",
         socials: [],
         resources: [],
         childrenLabel: "projects",
         children: [
-          {
-            slug: "concierge",
-            name: "FLAIR Concierge",
-            tagline: "Concierge services by FLAIR",
-            website: { label: "theflairconcierge.com", href: "https://theflairconcierge.com" },
-            socials: [
-              { kind: "instagram", href: "https://www.instagram.com/flairconcierge" },
-            ],
-            resources: [
-              {
-                title: "Portfolio",
-                items: [
-                  {
-                    label: "Houses & Mansions",
-                    href: "/houses",
-                    note: "Private homes and estates in LA and the Hamptons for dinners, shoots and events.",
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            slug: "wholesale",
-            name: "FLAIR Wholesale",
-            tagline: "FLAIR's wholesale manifest",
-            website: { label: "View the manifest", href: "https://wholesale-red.vercel.app/catalog" },
-            socials: [],
-            resources: [],
-          },
           {
             slug: "price-errors",
             name: "Price Errors",

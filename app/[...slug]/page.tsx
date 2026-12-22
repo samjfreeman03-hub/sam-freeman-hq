@@ -58,6 +58,43 @@ export default async function ProfilePage({ params }: PageProps<"/[...slug]">) {
   const resourceGroups = profile.resources.filter((g) => g.items.length > 0);
   const hasChildren = (profile.children?.length ?? 0) > 0;
 
+  const childrenSection = hasChildren ? (
+    <section className="flex flex-col gap-2.5">
+      <div className="flex items-baseline justify-between">
+        <div className="label">{profile.childrenLabel ?? "Brands"}</div>
+        <div className="label" style={{ color: "var(--subtle)" }}>
+          {String(profile.children!.length).padStart(2, "0")}
+        </div>
+      </div>
+      <ul className="flex flex-col gap-3 stagger">
+        {profile.children!.map((c) => {
+          const childPath = c.cardHref ?? "/" + [...slug, c.slug].join("/");
+          const external = !childPath.startsWith("/");
+          return (
+            <li key={c.slug}>
+              <Link href={childPath} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="card-quiet group block px-4 py-3.5 sm:px-5 sm:py-4">
+                <div className="flex items-center gap-4">
+                  {c.logo && (
+                    <LogoTile logo={c.logo} alt={`${c.name} logo`} size={48} />
+                  )}
+                  <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+                    <span className="display text-xl sm:text-2xl font-medium break-words">
+                      {c.name}
+                    </span>
+                    <span className="text-sm text-muted leading-snug">
+                      {c.tagline}
+                    </span>
+                  </div>
+                  <span className="arrow text-subtle shrink-0" aria-hidden>↗</span>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ) : null;
+
   return (
     <div className="flex flex-col flex-1 items-center w-full">
       <main className="w-full max-w-3xl px-6 sm:px-10 py-8 sm:py-10 flex flex-col gap-5 sm:gap-7">
@@ -137,41 +174,26 @@ export default async function ProfilePage({ params }: PageProps<"/[...slug]">) {
           </div>
         </header>
 
-        {hasChildren && (
-          <section className="flex flex-col gap-2.5">
+        {!!profile.services?.length && (
+          <section aria-labelledby="profile-services" className="flex flex-col gap-2.5">
             <div className="flex items-baseline justify-between">
-              <div className="label">{profile.childrenLabel ?? "Brands"}</div>
+              <h2 id="profile-services" className="label">Our Services</h2>
               <div className="label" style={{ color: "var(--subtle)" }}>
-                {String(profile.children!.length).padStart(2, "0")}
+                {String(profile.services.length).padStart(2, "0")}
               </div>
             </div>
-            <ul className="flex flex-col gap-3 stagger">
-              {profile.children!.map((c) => {
-                const childPath = "/" + [...slug, c.slug].join("/");
-                return (
-                  <li key={c.slug}>
-                    <Link href={childPath} className="card-quiet group block px-4 py-3.5 sm:px-5 sm:py-4">
-                      <div className="flex items-center gap-4">
-                        {c.logo && (
-                          <LogoTile logo={c.logo} alt={`${c.name} logo`} size={48} />
-                        )}
-                        <div className="flex flex-col gap-0.5 min-w-0 flex-1">
-                          <span className="display text-xl sm:text-2xl font-medium break-words">
-                            {c.name}
-                          </span>
-                          <span className="text-sm text-muted leading-snug">
-                            {c.tagline}
-                          </span>
-                        </div>
-                        <span className="arrow text-subtle shrink-0" aria-hidden>↗</span>
-                      </div>
-                    </Link>
-                  </li>
-                );
-              })}
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {profile.services.map((service) => (
+                <li key={service.name} className="card-quiet flex flex-col gap-0.5 px-4 py-3 sm:px-5">
+                  <h3 className="text-sm sm:text-base font-medium">{service.name}</h3>
+                  <p className="text-xs sm:text-sm text-muted leading-snug">{service.description}</p>
+                </li>
+              ))}
             </ul>
           </section>
         )}
+
+        {!profile.childrenAfterResources && childrenSection}
 
         {resourceGroups.map((group, idx) => (
           <section
@@ -210,6 +232,8 @@ export default async function ProfilePage({ params }: PageProps<"/[...slug]">) {
             </ul>
           </section>
         ))}
+
+        {profile.childrenAfterResources && childrenSection}
 
         <footer
           className="pt-4 flex items-center justify-between text-xs"
