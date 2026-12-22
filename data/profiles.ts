@@ -447,9 +447,7 @@ export const profiles: Profile[] = [
     website: { label: "palletwholesale.io", href: "https://palletwholesale.io" },
     socials: [],
     logo: { src: "/logos/pallet-wholesale-blue.png", bg: "#246bfe" },
-    resources: [
-      { items: [{ label: "View the Pallet catalog", href: "https://wholesale-red.vercel.app/catalog" }] },
-    ],
+    resources: [],
   },
 ];
 

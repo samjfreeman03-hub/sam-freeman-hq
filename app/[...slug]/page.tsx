@@ -182,11 +182,11 @@ export default async function ProfilePage({ params }: PageProps<"/[...slug]">) {
                 {String(profile.services.length).padStart(2, "0")}
               </div>
             </div>
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <ul className="grid list-disc grid-cols-1 gap-x-8 gap-y-1.5 pl-4 text-sm leading-snug sm:grid-cols-2">
               {profile.services.map((service) => (
-                <li key={service.name} className="card-quiet flex flex-col gap-0.5 px-4 py-3 sm:px-5">
-                  <h3 className="text-sm sm:text-base font-medium">{service.name}</h3>
-                  <p className="text-xs sm:text-sm text-muted leading-snug">{service.description}</p>
+                <li key={service.name} className="text-muted marker:text-subtle">
+                  <span className="font-medium text-foreground">{service.name}:</span>{" "}
+                  <span>{service.description}</span>
                 </li>
               ))}
             </ul>
