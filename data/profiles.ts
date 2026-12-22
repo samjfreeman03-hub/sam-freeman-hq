@@ -141,7 +141,7 @@ export const profiles: Profile[] = [
     slug: "flair",
     name: "FLAIR",
     shortName: "FLAIR",
-    tagline: "College, next-gen, & culture marketing.",
+    tagline: "College and next-gen marketing, influencer marketing, live experiences, and concierge.",
     description:
       "College and next-gen marketing, creator campaigns, and live experiences.",
     website: { label: "theflaircollective.com", href: "https://theflaircollective.com" },
@@ -249,6 +249,11 @@ export const profiles: Profile[] = [
             items: [
               methodOasisRecap,
               wowMediaCaseStudy,
+              {
+                label: "FLAIR x Oakley Meta: Equinox Run Commercial",
+                href: "https://www.instagram.com/flairdidthat/reel/DhD3x-KJj_G/",
+                note: "Equinox Run Vol. 7",
+              },
             ],
           },
         ],
