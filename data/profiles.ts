@@ -395,6 +395,17 @@ export const profiles: Profile[] = [
     logo: { src: "/logos/techspace.png", bg: "#000000" },
     resources: [],
   },
+  {
+    slug: "crosspoint",
+    name: "CrossPoint",
+    tagline: "Connecting Influence Across the Americas.",
+    description:
+      "We help U.S. enterprises and high-growth companies expand into Latin America. Strategy for the region, and the relationships across government, banking, legal and industry that turn it into results on the ground.",
+    website: { label: "crosspointulg.com", href: "https://crosspointulg.com" },
+    socials: [],
+    logo: { src: "/logos/crosspoint.svg", bg: "#2b3a6b", padding: "14%" },
+    resources: [],
+  },
 ];
 
 export function findPressGroup(slug: string): PressGroup | null {
