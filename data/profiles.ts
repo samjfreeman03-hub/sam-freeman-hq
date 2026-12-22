@@ -167,7 +167,7 @@ export const profiles: Profile[] = [
                 href: "https://canva.link/hd2rvqyjvi6wuo6",
               },
               {
-                label: "FLAIR ALWAYS ON CAMPUS DECK",
+                label: "FLAIR - ALWAYS ON CAMPUS DECK",
                 href: "https://canva.link/mdeo15oc79z6l3a",
               },
             ],
