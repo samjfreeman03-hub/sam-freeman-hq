@@ -303,6 +303,15 @@ export const profiles: Profile[] = [
         childrenLabel: "projects",
         children: [
           {
+            slug: "parking-meter-agent",
+            name: "Parking Meter Agent",
+            tagline: "Keeps your parking meter paid until you leave.",
+            website: { label: "parkingmeteragent.com", href: "https://parkingmeteragent.com" },
+            socials: [],
+            logo: { src: "/logos/parking-meter-agent.png", bg: "#e6e6e6", radius: "9999px" },
+            resources: [],
+          },
+          {
             slug: "price-errors",
             name: "Price Errors",
             tagline: "The price errors, deals, and freebies app.",
