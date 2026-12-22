@@ -237,6 +237,11 @@ export const profiles: Profile[] = [
                 label: "FLAIR x Equinox Run: Sponsorship Deck",
                 href: "https://www.canva.com/design/DAHKosoPxWQ/qU3hQx-J_V_wl0wuAlcmiw/view?utm_content=DAHKosoPxWQ&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hef6b7239f7#1",
               },
+              {
+                label: "Super Bowl LXI Brand Activations Deck",
+                note: "Private lots next to SoFi Stadium.",
+                href: "https://www.canva.com/design/DAHUpY03_ag/6_xaNnAxSIMUbfivqHP5PQ/view",
+              },
             ],
           },
           {
@@ -282,18 +287,6 @@ export const profiles: Profile[] = [
               },
             ],
           },
-        ],
-      },
-      {
-        slug: "pallet-wholesale",
-        name: "Pallet Wholesale",
-        tagline: "Wholesale and liquidation marketplace.",
-        website: { label: "palletwholesale.io", href: "https://palletwholesale.io" },
-        cardHref: "https://palletwholesale.io",
-        socials: [],
-        logo: { src: "/logos/pallet-wholesale-blue.png", bg: "#246bfe" },
-        resources: [
-          { items: [{ label: "View the Pallet catalog", href: "https://wholesale-red.vercel.app/catalog" }] },
         ],
       },
       {
@@ -439,6 +432,18 @@ export const profiles: Profile[] = [
     socials: [],
     logo: { src: "/logos/crosspoint.svg", bg: "#2b3a6b", padding: "14%" },
     resources: [],
+  },
+  {
+    slug: "pallet-wholesale",
+    name: "Pallet Wholesale",
+    tagline: "Wholesale and liquidation marketplace.",
+    website: { label: "palletwholesale.io", href: "https://palletwholesale.io" },
+    cardHref: "https://palletwholesale.io",
+    socials: [],
+    logo: { src: "/logos/pallet-wholesale-blue.png", bg: "#246bfe" },
+    resources: [
+      { items: [{ label: "View the Pallet catalog", href: "https://wholesale-red.vercel.app/catalog" }] },
+    ],
   },
 ];
 

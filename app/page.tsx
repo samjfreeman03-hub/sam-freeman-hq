@@ -61,7 +61,10 @@ export default function Home() {
             {featured.map((p) => (
               <li key={p.slug}>
                 <Link
-                  href={`/${p.slug}`}
+                  href={p.cardHref ?? `/${p.slug}`}
+                  {...(p.cardHref && !p.cardHref.startsWith("/")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   className="card group block px-4 py-3.5 sm:px-5 sm:py-4"
                 >
                   <div className="flex items-center gap-4">

@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
       { source: "/flair/campuslink", destination: "/flair/college/campuslink", permanent: true },
       { source: "/flair/special-projects", destination: "/flair/other-projects", permanent: true },
       { source: "/flair/special-projects/concierge", destination: "/flair/concierge", permanent: true },
-      { source: "/flair/special-projects/wholesale", destination: "/flair/pallet-wholesale", permanent: true },
+      { source: "/flair/pallet-wholesale", destination: "/pallet-wholesale", permanent: true },
+      { source: "/flair/special-projects/wholesale", destination: "/pallet-wholesale", permanent: true },
       { source: "/flair/special-projects/price-errors", destination: "/flair/other-projects/price-errors", permanent: true },
     ];
   },
