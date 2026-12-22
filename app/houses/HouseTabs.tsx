@@ -1,9 +1,8 @@
-"use client";
-import { useState } from "react";
 import Link from "next/link";
 import { festivalUseLabels, type houses as H } from "@/data/houses";
 
 type Houses = typeof H;
+export type HouseLocation = "la" | "coachella" | "hamptons";
 
 function fmtSqft(s: string): string {
   return /^[\d,]+$/.test(s.trim()) ? `${s} sq ft` : s;
@@ -83,8 +82,7 @@ function CoachellaSections({ list }: { list: Houses }) {
   </>;
 }
 
-export function HouseTabs({ la, coachella, hamptons }: { la: Houses; coachella: Houses; hamptons: Houses }) {
-  const [tab, setTab] = useState<"la" | "coachella" | "hamptons">("la");
+export function HouseTabs({ la, coachella, hamptons, tab }: { la: Houses; coachella: Houses; hamptons: Houses; tab: HouseLocation }) {
   const tabs = [
     { id: "la" as const, label: "LA", n: la.length },
     ...(coachella.length ? [{ id: "coachella" as const, label: "Coachella", n: coachella.length }] : []),
@@ -92,13 +90,14 @@ export function HouseTabs({ la, coachella, hamptons }: { la: Houses; coachella: 
   ];
   return (
     <div className="flex flex-col gap-4">
-      <div role="tablist" className="flex flex-wrap gap-2">
+      <nav aria-label="House locations" className="flex flex-wrap gap-2">
         {tabs.map((t) => (
-          <button
+          <Link
             key={t.id}
-            role="tab"
-            aria-selected={tab === t.id}
-            onClick={() => setTab(t.id)}
+            href={{ pathname: "/houses", query: { location: t.id } }}
+            aria-current={tab === t.id ? "page" : undefined}
+            prefetch={false}
+            scroll={false}
             className="label px-4 py-2 rounded-full transition-colors"
             style={{
               border: "1px solid var(--hairline)",
@@ -108,9 +107,9 @@ export function HouseTabs({ la, coachella, hamptons }: { la: Houses; coachella: 
             }}
           >
             {t.label} · {String(t.n).padStart(2, "0")}
-          </button>
+          </Link>
         ))}
-      </div>
+      </nav>
       {tab === "coachella" ? <>
         <p className="text-sm text-muted">Coachella 2027. Dates and event details are confirmed separately.</p>
         <CoachellaSections list={coachella} />
