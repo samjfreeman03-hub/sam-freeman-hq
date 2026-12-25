@@ -341,7 +341,7 @@ export const profiles: Profile[] = [
       { kind: "youtube", href: "https://www.youtube.com/@MTRNMofficial" },
       { kind: "linkedin", href: "https://www.linkedin.com/company/mtrnm" },
     ],
-    logo: { src: "/logos/mtrnm.jpg", bg: "#1c4630" },
+    logo: { src: "/logos/mtrnm-green.jpg", bg: "#003312" },
     resources: [
       {
         title: "Press",
