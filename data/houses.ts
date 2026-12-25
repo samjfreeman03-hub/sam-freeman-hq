@@ -303,4 +303,16 @@ export const houses: House[] = [
     amenities: "Private lake, tennis court, gardens, gazebo, detached cottages, 4,000 sq ft studio event space with mountain and ocean views; filming location for The Big Lebowski, Dreamgirls and The Social Network",
     photos: ["/houses/photos/brentwood-oak-ranch-brochure-estate-and-lawn.jpg", "/houses/photos/brentwood-oak-ranch-brochure-lake-reflection.jpg", "/houses/photos/brentwood-oak-ranch-brochure-driveway-and-exterior.jpg", "/houses/photos/brentwood-oak-ranch-brochure-stone-entry.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-01.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-02.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-03.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-04.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-05.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-06.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-07.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-08.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-09.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-10.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-11.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-12.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-13.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-14.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-15.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-16.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-17.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-18.jpg", "/houses/photos/brentwood-oak-ranch-mandeville-canyon-19.jpg"],
   },
+  {
+    slug: "malibu-beach-oasis",
+    name: "Malibu Beach Oasis",
+    city: "Los Angeles" as House["city"],
+    neighborhood: "Western Malibu, near Zuma Beach",
+    beds: 6,
+    baths: "6.5",
+    sleeps: 12,
+    style: "Contemporary architectural, bluff-top over the Pacific",
+    amenities: "Ocean views, pool, hot tub, spa, sauna, gym, movie theatre, game room, private casita, outdoor kitchen, fire pit, beach access",
+    photos: ["/houses/photos/malibu-beach-oasis-01.jpg", "/houses/photos/malibu-beach-oasis-02.jpg", "/houses/photos/malibu-beach-oasis-03.jpg", "/houses/photos/malibu-beach-oasis-04.jpg", "/houses/photos/malibu-beach-oasis-05.jpg", "/houses/photos/malibu-beach-oasis-06.jpg", "/houses/photos/malibu-beach-oasis-07.jpg", "/houses/photos/malibu-beach-oasis-08.jpg", "/houses/photos/malibu-beach-oasis-09.jpg", "/houses/photos/malibu-beach-oasis-10.jpg", "/houses/photos/malibu-beach-oasis-11.jpg", "/houses/photos/malibu-beach-oasis-12.jpg", "/houses/photos/malibu-beach-oasis-13.jpg", "/houses/photos/malibu-beach-oasis-14.jpg", "/houses/photos/malibu-beach-oasis-15.jpg", "/houses/photos/malibu-beach-oasis-16.jpg", "/houses/photos/malibu-beach-oasis-17.jpg", "/houses/photos/malibu-beach-oasis-18.jpg", "/houses/photos/malibu-beach-oasis-19.jpg", "/houses/photos/malibu-beach-oasis-20.jpg", "/houses/photos/malibu-beach-oasis-21.jpg", "/houses/photos/malibu-beach-oasis-22.jpg", "/houses/photos/malibu-beach-oasis-23.jpg", "/houses/photos/malibu-beach-oasis-24.jpg", "/houses/photos/malibu-beach-oasis-25.jpg", "/houses/photos/malibu-beach-oasis-26.jpg"],
+  },
 ];
