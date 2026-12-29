@@ -7,18 +7,42 @@ export async function getCoachellaHouses(): Promise<House[]> {
   const localPreview = process.env.NODE_ENV === "development" && host === "localhost:3000";
   if (!localPreview && host !== "samfreeman.org" && host !== "www.samfreeman.org") return [];
   const existing = parseHouses(process.env.COACHELLA_HOUSES_JSON);
-  const additions = parseHouses(process.env.COACHELLA_ADDITIONAL_HOUSES_JSON);
+  const expansion = readExpansion(process.env.COACHELLA_EXPANSION_JSON);
+  const additions = parseHouses(process.env.COACHELLA_ADDITIONAL_HOUSES_JSON).concat(expansion.houses);
   const slugs = new Set(existing.map((house) => house.slug));
   return existing.concat(additions.filter((house) => {
     if (!house.festivalUse || slugs.has(house.slug)) return false;
     slugs.add(house.slug);
     return true;
-  })).map((house) => {
+  })).map((listed) => {
+    const extra = expandSeries(expansion.series[listed.slug]);
+    const house = extra.length
+      ? { ...listed, photos: [...new Set([...listed.photos, ...extra])] }
+      : listed;
     if (house.photos.length) return house;
     const reference = readGalleryMedia(process.env.COACHELLA_REFERENCE_MEDIA_JSON, house.slug);
     if (!reference?.photos.length) return house;
     return { ...house, photos: reference.photos, referencePhotos: true };
   });
+}
+
+// Compact form for long, numbered galleries: [url prefix, first, last] per slug
+// expands to prefix01.jpg, prefix02.jpg and so on.
+function readExpansion(raw: string | undefined): { houses: House[]; series: Record<string, unknown> } {
+  try {
+    const data = JSON.parse(raw || "{}") as { houses?: unknown; series?: Record<string, unknown> };
+    return { houses: parseHouses(JSON.stringify(data.houses ?? [])), series: data.series ?? {} };
+  } catch {
+    return { houses: [], series: {} };
+  }
+}
+
+function expandSeries(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const [prefix, from, to] = value;
+  if (typeof prefix !== "string" || !/^https:\/\/[^\s?#@]+$/.test(prefix) ||
+    !Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to < from || to > 99) return [];
+  return Array.from({ length: to - from + 1 }, (_, i) => `${prefix}${String(from + i).padStart(2, "0")}.jpg`);
 }
 
 function parseHouses(raw: string | undefined): House[] {
