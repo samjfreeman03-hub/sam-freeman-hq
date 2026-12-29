@@ -39,10 +39,12 @@ function readExpansion(raw: string | undefined): { houses: House[]; series: Reco
 
 function expandSeries(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
-  const [prefix, from, to] = value;
+  const [prefix, from, to, ...skip] = value;
   if (typeof prefix !== "string" || !/^https:\/\/[^\s?#@]+$/.test(prefix) ||
     !Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to < from || to > 99) return [];
-  return Array.from({ length: to - from + 1 }, (_, i) => `${prefix}${String(from + i).padStart(2, "0")}.jpg`);
+  return Array.from({ length: to - from + 1 }, (_, i) => from + i)
+    .filter((n) => !skip.includes(n))
+    .map((n) => `${prefix}${String(n).padStart(2, "0")}.jpg`);
 }
 
 function parseHouses(raw: string | undefined): House[] {
