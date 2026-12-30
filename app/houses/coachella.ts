@@ -9,13 +9,17 @@ export async function getCoachellaHouses(): Promise<House[]> {
   const existing = parseHouses(process.env.COACHELLA_HOUSES_JSON);
   const expansion = readExpansion(process.env.COACHELLA_EXPANSION_JSON);
   const additions = parseHouses(process.env.COACHELLA_ADDITIONAL_HOUSES_JSON).concat(expansion.houses);
+  const galleries = readExpansion(process.env.COACHELLA_GALLERY_SERIES_JSON).series;
   const slugs = new Set(existing.map((house) => house.slug));
   return existing.concat(additions.filter((house) => {
     if (!house.festivalUse || slugs.has(house.slug)) return false;
     slugs.add(house.slug);
     return true;
   })).map((listed) => {
-    const extra = expandSeries(expansion.series[listed.slug]);
+    const extra = [
+      ...expandSeries(expansion.series[listed.slug]),
+      ...expandSeries(galleries[listed.slug]),
+    ];
     const house = extra.length
       ? { ...listed, photos: [...new Set([...listed.photos, ...extra])] }
       : listed;
